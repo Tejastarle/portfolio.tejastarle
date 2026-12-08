@@ -1,0 +1,320 @@
+import type { Project, SiteContent } from "@/lib/types";
+
+/**
+ * Local content. The site renders from this whenever Supabase env vars are
+ * missing, so `npm run dev` works on a fresh clone with zero setup. Once
+ * Supabase is configured, rows there win and this is the safety net.
+ *
+ * If your live site reads from Supabase, run `supabase/refresh-content.sql`
+ * once so the database matches this file.
+ */
+
+type Seed = Omit<Project, "id" | "body" | "live_url" | "cover_url" | "published"> & {
+  body?: string | null;
+  published?: boolean;
+};
+
+const project = (p: Seed): Project => ({
+  id: `p-${p.slug}`,
+  body: null,
+  live_url: null,
+  cover_url: null,
+  published: true,
+  ...p,
+});
+
+export const fallbackContent: SiteContent = {
+  projects: [
+    project({
+      slug: "ai-marketing-agent",
+      title: "AI Marketing Agent",
+      tagline:
+        "LLM agent with tool calling that automates marketing workflows, grounded in company data through RAG.",
+      body:
+        "Built at Agix International: an LLM-driven agent with tool calling that automates marketing workflows and works through the organisation's internal backend services over REST APIs.\n\nThe agent's answers are grounded in company data by RAG pipelines covering document ingestion, chunking, embeddings and vector search.\n\nInternal project; the code is not public.",
+      category: "enterprise",
+      stack: ["LLM", "Tool calling", "RAG", "Embeddings", "Vector search", "Node.js", "REST APIs"],
+      repo_url: null,
+      language: null,
+      featured: true,
+      year: 2026,
+      sort_order: -1,
+      updated_at: "2026-12-01",
+    }),
+    project({
+      slug: "merkmetryx",
+      title: "Merkmetryx",
+      tagline:
+        "Market research and analytics platform with three payment gateways behind one internal interface.",
+      body:
+        "Architected the full backend: REST APIs, authentication, role-based access control, a survey data ingestion pipeline and automated report generation.\n\nIntegrated Razorpay, Stripe and PayPal through their direct APIs, covering order creation, signature and webhook verification, refunds, and reconciliation of pending and failed transactions.\n\nNormalised three provider response formats behind a single payment interface, so the application layer never depends on a specific gateway.",
+      category: "enterprise",
+      stack: ["Node.js", "Express", "MongoDB", "ReactJS", "Razorpay", "Stripe", "PayPal"],
+      repo_url: null,
+      language: "TypeScript",
+      featured: true,
+      year: 2026,
+      sort_order: 0,
+      updated_at: "2026-09-30",
+    }),
+    project({
+      slug: "ecokart",
+      title: "EcoKart",
+      tagline:
+        "E-commerce platform with an idempotent, webhook-driven order state machine.",
+      body:
+        "Built the catalogue, cart, order and checkout services, with authentication and integrated payments.\n\nDesigned the order state machine (created, paid, fulfilled, refunded) with idempotent, webhook-driven updates, preventing duplicate charges and stale order state.",
+      category: "web",
+      stack: ["Node.js", "Express", "MongoDB", "ReactJS", "Webhooks"],
+      repo_url: "https://github.com/Tejastarle/EcoKart",
+      language: "TypeScript",
+      featured: true,
+      year: 2026,
+      sort_order: 1,
+      updated_at: "2026-09-30",
+    }),
+    project({
+      slug: "apex-crm",
+      title: "Apex CRM",
+      tagline:
+        "Client and sales management backend: lead pipeline, customer records and role-based dashboards.",
+      body:
+        "Delivered the CRM backend end to end as a freelance engagement, from schema design and API build to deployment and client handover.\n\nCovers the lead pipeline, customer records, role-based dashboards and activity tracking.",
+      category: "enterprise",
+      stack: ["Node.js", "Express", "MongoDB", "REST", "RBAC"],
+      repo_url: "https://github.com/Tejastarle/Apex-CRM",
+      language: "JavaScript",
+      featured: true,
+      year: 2026,
+      sort_order: 2,
+      updated_at: "2026-09-30",
+    }),
+    project({
+      slug: "doortodoor-marketing",
+      title: "DoorToDoor Marketing",
+      tagline: "Field campaign tracking and lead capture.",
+      category: "enterprise",
+      stack: ["TypeScript", "React"],
+      repo_url: "https://github.com/Tejastarle/doortodoor-marketing",
+      language: "TypeScript",
+      featured: false,
+      year: 2026,
+      sort_order: 3,
+      updated_at: "2026-08-14",
+    }),
+    project({
+      slug: "project-management",
+      title: "Project Management",
+      tagline: "Sprint boards, task assignment and delivery tracking.",
+      category: "enterprise",
+      stack: ["Node.js", "JavaScript"],
+      repo_url: "https://github.com/Tejastarle/Project_Management-master",
+      language: "JavaScript",
+      featured: false,
+      year: 2025,
+      sort_order: 4,
+      updated_at: "2025-09-30",
+    }),
+    project({
+      slug: "daddus-biryani",
+      title: "Daddus Biryani",
+      tagline: "Restaurant ordering, from menu to checkout.",
+      category: "web",
+      stack: ["TypeScript", "React"],
+      repo_url: "https://github.com/Tejastarle/daddus-biryani-complete",
+      language: "TypeScript",
+      featured: false,
+      year: 2026,
+      sort_order: 5,
+      updated_at: "2026-08-06",
+    }),
+    project({
+      slug: "women-safety-app",
+      title: "Women Safety App",
+      tagline:
+        "SOS alerts and live GPS tracking on Firebase. Published in IJARIIE, Vol. 11, 2025.",
+      body:
+        "Real-time safety application with SOS alerting, live GPS tracking and emergency contact coordination, synced through Firebase Realtime Database.\n\nPublished as research in IJARIIE, Volume 11, 2025.",
+      category: "android",
+      stack: ["Java", "Android", "Firebase", "GPS"],
+      repo_url: "https://github.com/Tejastarle/WomenSafetyApp",
+      language: "Java",
+      featured: false,
+      year: 2025,
+      sort_order: 6,
+      updated_at: "2025-01-30",
+    }),
+    project({
+      slug: "smart-city",
+      title: "Smart City",
+      tagline: "Civic services and issue reporting interface.",
+      category: "web",
+      stack: ["JavaScript", "HTML", "CSS"],
+      repo_url: "https://github.com/Tejastarle/smart-city",
+      language: "HTML",
+      featured: false,
+      year: 2026,
+      sort_order: 7,
+      updated_at: "2026-04-21",
+    }),
+    project({
+      slug: "sparkwomen",
+      title: "SparkWomen",
+      tagline: "Emergency response companion app.",
+      category: "android",
+      stack: ["Java", "Firebase"],
+      repo_url: "https://github.com/Tejastarle/SparkWomen",
+      language: "Java",
+      featured: false,
+      year: 2025,
+      sort_order: 8,
+      updated_at: "2025-04-11",
+    }),
+    project({
+      slug: "plantbio-dictionary",
+      title: "PlantBio Dictionary",
+      tagline: "Plant identification and reference app.",
+      category: "android",
+      stack: ["Java", "Android"],
+      repo_url: "https://github.com/Tejastarle/PlantBioDictionary",
+      language: "Java",
+      featured: false,
+      year: 2025,
+      sort_order: 9,
+      updated_at: "2025-02-12",
+    }),
+    project({
+      slug: "baoiam-app",
+      title: "Baoiam App",
+      tagline: "Learning app built with Kotlin and Jetpack Compose.",
+      category: "android",
+      stack: ["Kotlin", "Jetpack Compose"],
+      repo_url: "https://github.com/Tejastarle/BaoiamApp",
+      language: "Kotlin",
+      featured: false,
+      year: 2024,
+      sort_order: 10,
+      updated_at: "2024-09-04",
+    }),
+    project({
+      slug: "baoiam-official",
+      title: "Baoiam Official",
+      tagline: "Cross-platform learning client in Flutter.",
+      category: "android",
+      stack: ["Dart", "Flutter"],
+      repo_url: "https://github.com/Tejastarle/Baoiam_Official-main",
+      language: "Dart",
+      featured: false,
+      year: 2024,
+      sort_order: 11,
+      updated_at: "2024-08-28",
+    }),
+    project({
+      slug: "infinity",
+      title: "Infinity",
+      tagline: "Motion-led marketing website.",
+      category: "web",
+      stack: ["JavaScript", "CSS"],
+      repo_url: "https://github.com/Tejastarle/infinity-",
+      language: "CSS",
+      featured: false,
+      year: 2025,
+      sort_order: 12,
+      updated_at: "2025-12-29",
+    }),
+  ],
+
+  experience: [
+    {
+      id: "e-agix",
+      role: "Backend Engineer",
+      company: "Agix International Pvt. Ltd.",
+      location: "Remote",
+      employment_type: "Full-time",
+      start_date: "2025-12-01",
+      end_date: null,
+      highlights: [
+        "Built an AI marketing agent: an LLM-driven agent with tool calling that automates marketing workflows, wired into internal backend services through REST APIs.",
+        "Developed RAG pipelines (document ingestion, chunking, embeddings and vector search) to ground LLM responses in company data.",
+        "Backend services for the corporate platform and internal tools in Node.js, Express and MongoDB: REST APIs, authentication, RBAC and deployment pipelines.",
+        "Introduced CI/CD and release SOPs that cut manual release effort by ~30%; delivery owner for 15+ client projects at 95% on-time.",
+      ],
+      sort_order: 1,
+    },
+    {
+      id: "e-apex-infinity",
+      role: "Full-Stack Developer & Team Lead",
+      company: "Apex Infinity Tech",
+      location: "Nashik, India",
+      employment_type: "Full-time",
+      start_date: "2025-05-01",
+      end_date: "2025-12-01",
+      highlights: [
+        "Primary developer on 5 live client projects using React, Node.js, Express and MongoDB.",
+        "Promoted to Team Lead: ran code reviews and sprint stand-ups; team KPI achievement up 40%.",
+      ],
+      sort_order: 2,
+    },
+    {
+      id: "e-baoiam",
+      role: "Android Developer",
+      company: "Baoiam Innovations",
+      location: "India",
+      employment_type: "Internship",
+      start_date: "2024-07-01",
+      end_date: "2024-10-01",
+      highlights: [
+        "Led a production Android app in Java, from screen architecture to backend API contracts.",
+        "Razorpay and Stripe integration: server-side order creation, signature verification, callbacks, and failure and retry handling.",
+        "OAuth and OTP login with token refresh; Firebase live sync and push notifications; reported UX defects down 25%.",
+      ],
+      sort_order: 3,
+    },
+    {
+      id: "e-faith",
+      role: "Web Developer",
+      company: "Faith Group",
+      location: "India",
+      employment_type: "Internship",
+      start_date: "2023-11-01",
+      end_date: "2024-03-01",
+      highlights: [
+        "Built and maintained full-stack client applications; deployed and ran 10+ live websites on Linux (hosting, DNS, SSL).",
+      ],
+      sort_order: 4,
+    },
+  ],
+
+  certifications: [
+    {
+      id: "c-oracle",
+      name: "Oracle Certified Foundations Associate",
+      issuer: "Oracle",
+      year: 2024,
+      credential_url: null,
+      sort_order: 1,
+    },
+    {
+      id: "c-aicte",
+      name: "Android Developer Internship",
+      issuer: "AICTE",
+      year: 2024,
+      credential_url: null,
+      sort_order: 2,
+    },
+  ],
+
+  posts: [
+    {
+      id: "b-1",
+      slug: "idempotent-payment-webhooks",
+      title: "Idempotent payment webhooks",
+      excerpt: "Draft. Write and publish this from the admin panel.",
+      body: "Placeholder so the posts table renders on a fresh clone.",
+      cover_url: null,
+      tags: ["payments", "backend"],
+      published: false,
+      published_at: "2026-11-01",
+    },
+  ],
+};
